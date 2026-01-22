@@ -1,0 +1,3 @@
+items.Example_Block.name=Example Block
+items.Hopper.name=Hopper
+items.Hopper.description=Picks up items from the world and deposits them in connected chests
