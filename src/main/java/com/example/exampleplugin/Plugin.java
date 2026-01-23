@@ -1,6 +1,8 @@
 package com.example.exampleplugin;
 
 import com.example.exampleplugin.exampletickingblock.TickingBlockComponent;
+import com.example.exampleplugin.exampletickingblock.TickingBlockInitSystem;
+import com.example.exampleplugin.exampletickingblock.TickingBlockSystem;
 import com.hypixel.hytale.component.ComponentType;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.plugin.JavaPlugin;
@@ -39,6 +41,11 @@ public class Plugin extends JavaPlugin {
         getCommandRegistry().registerCommand(new ExampleCommand(this.getName(), this.getManifest().getVersion().toString()));
         getCommandRegistry().registerCommand(new HealPlayerCommand());
 
+        log("1");
         this.tickingBlockComponentType = this.getChunkStoreRegistry().registerComponent(TickingBlockComponent.class, "Example_Block", TickingBlockComponent.CODEC);
+        log("2");
+        this.getChunkStoreRegistry().registerSystem(new TickingBlockSystem());
+        log("3");
+        this.getChunkStoreRegistry().registerSystem(new TickingBlockInitSystem());
     }
 }

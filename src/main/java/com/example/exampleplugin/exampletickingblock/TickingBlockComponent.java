@@ -11,7 +11,9 @@ import javax.annotation.Nullable;
 
 public class TickingBlockComponent implements Component<ChunkStore> {
 
-    public static final BuilderCodec<TickingBlockComponent> CODEC = BuilderCodec.builder(TickingBlockComponent.class, TickingBlockComponent::new).build();
+    public static final BuilderCodec<TickingBlockComponent> CODEC = BuilderCodec
+            .builder(TickingBlockComponent.class, TickingBlockComponent::new)
+            .build();
 
     public static ComponentType<ChunkStore, TickingBlockComponent> getComponentType() {
         return Plugin.get().getTickingBlockComponentType();
